@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  miniflux:
+    image: miniflux/miniflux:latest
+    container_name: rss-miniflux
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgres://${POSTGRES_USER:-miniflux}:${POSTGRES_PASSWORD:-miniflux}@db/miniflux?sslmode=disable
+      - RUN_MIGRATIONS=1
+      - CREATE_ADMIN=1
+      - ADMIN_USERNAME=${MINIFLUX_ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${MINIFLUX_ADMIN_PASSWORD:-admin123}
+      - POLLING_FREQUENCY=30
+      - BATCH_SIZE=100
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - rss-network
+
+  db:
+    image: postgres:15-alpine
+    container_name: rss-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-miniflux}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-miniflux}
+      - POSTGRES_DB=miniflux
+    volumes:
+      - miniflux-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-miniflux}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rss-network
+
+volumes:
+  miniflux-db:
+
+networks:
+  rss-network:
+    driver: bridge

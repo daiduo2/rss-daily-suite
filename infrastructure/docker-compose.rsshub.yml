@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  rsshub:
+    image: diygod/rsshub:latest
+    container_name: rss-rsshub
+    restart: unless-stopped
+    ports:
+      - "${RSSHub_PORT:-1200}:1200"
+    environment:
+      - NODE_ENV=production
+      - CACHE_TYPE=memory
+      - PUPPETEER_WS_ENDPOINT=
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1200"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - rss-network
+
+networks:
+  rss-network:
+    external: true
+    name: infrastructure_rss-network

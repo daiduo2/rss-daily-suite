@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  miniflux:
+    image: miniflux/miniflux:latest
+    container_name: rss-miniflux
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=sqlite:/data/miniflux.db
+      - RUN_MIGRATIONS=1
+      - CREATE_ADMIN=1
+      - ADMIN_USERNAME=${MINIFLUX_ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${MINIFLUX_ADMIN_PASSWORD:-admin123}
+    volumes:
+      - miniflux-data:/data
+    healthcheck:
+      test: ["CMD", "/usr/bin/miniflux", "-healthcheck", "auto"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  miniflux-data:

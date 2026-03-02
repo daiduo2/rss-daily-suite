@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>My RSS Feeds</title>
+  </head>
+  <body>
+    <!-- 技术博客 -->
+    <outline text="技术博客" title="技术博客">
+      <outline type="rss" text="美团技术团队" title="美团技术团队"
+        xmlUrl="https://tech.meituan.com/feed/" />
+      <outline type="rss" text="酷壳" title="酷壳"
+        xmlUrl="https://coolshell.cn/feed" />
+    </outline>
+
+    <!-- AI/ML -->
+    <outline text="AI/ML" title="AI/ML">
+      <outline type="rss" text="PaperAgent" title="PaperAgent"
+        xmlUrl="https://rsshub.app/wechat/mpwxsearch/PaperAgent" />
+      <outline type="rss" text="量子位" title="量子位"
+        xmlUrl="https://rsshub.app/wechat/mpwxsearch/量子位" />
+    </outline>
+
+    <!-- 科技媒体 -->
+    <outline text="科技媒体" title="科技媒体">
+      <outline type="rss" text="36氪" title="36氪"
+        xmlUrl="https://rsshub.app/36kr/news/latest" />
+    </outline>
+
+    <!-- 开发者 -->
+    <outline text="开发者" title="开发者">
+      <outline type="rss" text="GitHub Blog" title="GitHub Blog"
+        xmlUrl="https://github.blog/feed/" />
+    </outline>
+
+    <!-- 自定义订阅 -->
+    <outline text="我的订阅" title="我的订阅">
+      <!-- 添加你的订阅源 -->
+    </outline>
+  </body>
+</opml>

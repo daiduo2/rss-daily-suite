@@ -1,0 +1,65 @@
+# 用户阅读偏好配置
+
+> 复制此文件为 USER.md 并根据你的兴趣进行修改
+
+## 兴趣领域（权重 1-10）
+
+| 领域 | 权重 | 关键词 |
+|------|------|--------|
+| AI/LLM 技术 | 10 | LLM, transformer, GPT, Claude, 大模型 |
+| AI 工程 | 9 | MLOps, RAG, fine-tuning, agent |
+| 系统架构 | 8 | distributed, microservices, cloud native |
+| 开发工具 | 7 | CLI, automation, developer experience |
+| 编程语言 | 6 | TypeScript, Python, Rust, Go |
+| 科技行业 | 5 | startup, product, tech trends |
+
+## 信源分级
+
+### Tier 1（高优先级，1.5x 权重）
+
+这些来源的内容质量高，优先推荐：
+
+- Andrej Karpathy 博客
+- PaperAgent
+- MIT Technology Review
+- 美团技术团队
+
+### Tier 2（标准优先级，1.0x 权重）
+
+常规推荐的来源：
+
+- 36氪
+- 量子位
+- The GitHub Blog
+- Hacker News
+
+## 内容过滤器
+
+### 自动排除（-100分）
+
+以下内容不会出现：
+
+- 加密货币 / NFT / Web3 炒作
+- 政治新闻
+- 娱乐八卦
+- 未经证实的传闻
+
+### 自动降级（-5分）
+
+这些内容会降低优先级：
+
+- 纯新闻无深度分析
+- 产品广告 / 软文
+- 入门级教程
+- 重复的行业八卦
+
+## 输出偏好
+
+- 语言：中文
+- 摘要长度：300字
+- 每日文章数：6-8篇
+- 推送时间：早上 8:00
+
+## 反馈历史（自动更新）
+
+<!-- 此部分由 rss-feedback skill 自动维护 -->

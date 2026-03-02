@@ -1,0 +1,14 @@
+name: rss-feedback
+description: 每周RSS偏好优化
+schedule: "0 4 * * 0"  # 每周日凌晨4:00
+isolated: true
+working_directory: "~/.openclaw"
+tasks:
+  - name: optimize-preferences
+    description: |
+      优化阅读偏好：
+      1. 读取过去一周的反馈记录
+      2. 分析喜好评分
+      3. 调整领域权重
+      4. 优化信源分级
+      5. 生成优化报告

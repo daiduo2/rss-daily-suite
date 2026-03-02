@@ -1,0 +1,55 @@
+# 推送渠道配置
+# 复制此文件为 channels.yml 并填写你的配置
+
+channels:
+  # Telegram 推送
+  telegram:
+    enabled: false
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+    format: markdown
+
+  # Discord 推送
+  discord:
+    enabled: false
+    webhook_url: "${DISCORD_WEBHOOK_URL}"
+    username: "RSS Daily"
+    format: markdown
+
+  # Slack 推送
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    username: "RSS Daily"
+    icon_emoji: ":newspaper:"
+    format: markdown
+
+  # 企业微信推送
+  wecom:
+    enabled: false
+    webhook_url: "${WECOM_WEBHOOK_URL}"
+    format: text
+
+  # 邮件推送（需配置 SMTP）
+  email:
+    enabled: false
+    smtp_host: "${SMTP_HOST}"
+    smtp_port: "${SMTP_PORT}"
+    smtp_user: "${SMTP_USER}"
+    smtp_pass: "${SMTP_PASS}"
+    to: "${EMAIL_TO}"
+    format: html
+
+# 推送行为配置
+delivery:
+  # 推送时间（覆盖 cron 时间）
+  time: "08:00"
+
+  # 批量推送还是单条推送
+  batch: true
+
+  # 失败重试次数
+  retries: 3
+
+  # 超时时间（秒）
+  timeout: 30

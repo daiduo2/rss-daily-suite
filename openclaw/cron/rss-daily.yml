@@ -1,0 +1,15 @@
+name: rss-daily
+description: 每日RSS日报生成
+schedule: "0 8 * * *"  # 每天上午8:00
+isolated: true
+working_directory: "~/.openclaw"
+tasks:
+  - name: generate-daily-digest
+    description: |
+      生成个性化RSS日报：
+      1. 读取 USER.md 了解用户偏好
+      2. 获取40篇未读文章
+      3. 使用评分算法筛选top文章
+      4. 抓取全文并生成摘要
+      5. 输出Markdown日报
+      6. 标记已读并推送
